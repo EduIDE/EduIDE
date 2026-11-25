@@ -8,6 +8,10 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 - File > "Back to Start Page" is now "Back to Landing Page", the status bar shows "Temporary session" instead of "Temporary workspace", and docs, comments and `AGENTS.md` follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary)
 
+### Fixes
+
+- The Java language server in the Java images needs about 250 to 450 MB less memory once idle and less CPU for import and build: it compiles with C1 only, runs full periodic collections, and uses compact object headers and native heap trimming ([docs/java-image-memory-tuning.md](docs/java-image-memory-tuning.md))
+
 ## [3.0.1] - 2026-11-23
 
 ### Changes

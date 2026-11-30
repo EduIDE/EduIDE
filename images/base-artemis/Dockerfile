@@ -12,7 +12,7 @@ ARG ARTEMIS_EXTENSION_URL=https://open-vsx.org/api/aet-tum/iris-thaumantias/1.2.
 # by artemis_extension_auto_update.yml.
 ARG ARTEMIS_EXTENSION_SHA256=41fb1be6772042e99659f193dda80dea2b353a4dc092135411b4e096a23e7fe9
 
-FROM alpine:3.22 AS artemis-extension
+FROM alpine:3.24 AS artemis-extension
 ARG ARTEMIS_EXTENSION_URL
 ARG ARTEMIS_EXTENSION_SHA256
 RUN apk add --no-cache curl unzip

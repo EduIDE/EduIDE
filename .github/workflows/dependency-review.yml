@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   dependency-review:
-    uses: EduIDE/.github/.github/workflows/dependency-review.yml@feat/dependency-review-allow-ghsas
+    uses: EduIDE/.github/.github/workflows/dependency-review.yml@main
     with:
       # Accepted risk: the advisories of tar 7 that only tar 8 fixes. tar 8 is not usable yet, because node-gyp
       # (up to 13.1) and pacote need tar 7. tar runs at build time only (lerna, node-gyp, pacote) and unpacks

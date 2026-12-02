@@ -4,9 +4,18 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-02
+
 ### Changes
 
+- Git accounts in the IDE: the session extension `eduide-session` 0.3.0 (EduIDE-control-plane 3.1.0) rewrites clone URLs of connected Git hosts to the session's Git route and shows a notice with the button "Approve" when a session asks for another repository; Scorpio 3.5.0 shows the Git account messages ([#251](https://github.com/EduIDE/EduIDE/pull/251))
 - File > "Back to Start Page" is now "Back to Landing Page", the status bar shows "Temporary session" instead of "Temporary workspace", and docs, comments and `AGENTS.md` follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary)
+
+### Dependencies
+
+- scorpio 3.4.1 -> 3.5.0: shows the messages of the Git accounts proxy, offers "Retry", finds the session repository again after a restart ([#251](https://github.com/EduIDE/EduIDE/pull/251), [3.5.0](https://github.com/EduIDE/scorpio/releases/tag/v3.5.0))
+- eduide-session 0.3.0 from EduIDE-control-plane 3.1.0 ([#251](https://github.com/EduIDE/EduIDE/pull/251))
+- tar 7 pins move to 7.5.24 ([#265](https://github.com/EduIDE/EduIDE/pull/265))
 
 ### Fixes
 

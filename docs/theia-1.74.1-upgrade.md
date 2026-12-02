@@ -59,3 +59,5 @@ Remaining, deliberately not fixed: `decompress` 4.2.1 and `image-size` 0.5.5 (no
 - `yarn build` (extensions + browser + electron apps via esbuild).
 - `node_modules/@theia` contains only `ai-core` and `ai-mcp` of the AI suite (transitive, neutralized as above).
 - Local docker build of `base` and `java-25` images.
+
+Update (tar 8): `**/lerna/tar` and `**/pacote/tar` are pinned to `^8.0.0` (GHSA-25mm-r35j-6hgm and the symlink advisories have no fix in 7.x). `**/node-gyp/tar` deliberately stays on `^7.5.19`: every node-gyp release calls `tar.extract()` as a stream, which tar 8 rejects ("extract needs input or file"), so the `@theia/ffmpeg` rebuild fails. node-gyp only unpacks the Node headers tarball from nodejs.org at build time, so the remaining tar 7.5.24 findings are accepted until node-gyp supports tar 8. lerna is only used for `lerna run` and pacote is not exercised.

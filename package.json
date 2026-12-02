@@ -98,7 +98,6 @@
     "terser/js-yaml": "^4.2.0",
     "eslint/js-yaml": "^3.15.0",
     "tslint/js-yaml": "^3.15.0",
-    "**/@yarnpkg/parsers/js-yaml": "^3.15.0",
     "**/mocha": "^11.0.0",
     "**/dockerode": "^5.0.1",
     "**/axios": "^1.20.0",

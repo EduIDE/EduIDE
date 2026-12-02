@@ -54,6 +54,7 @@ The defaults target hello-world up to medium single-module projects. For multi-m
 - `-Xmx768m` in `java.jdt.ls.vmargs` (`user-settings.json`); do not go below 512m, JDT LS OOMs on larger projects around 350-450m
 - `-Xmx256m` in `org.gradle.jvmargs` (`gradle.properties`); raise to 512m for heavy builds
 - `maxHeapSize` in `test-memory.gradle` / `argLine` in the pom if tests need more
+- `-XX:TieredStopAtLevel=1` in `java.jdt.ls.vmargs`: remove it if imports or builds of a large project get slow; the language server then also compiles with C2 and needs roughly 300-450 MB more once idle
 
 ## Consciously skipped options
 

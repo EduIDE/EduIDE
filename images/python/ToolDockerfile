@@ -42,7 +42,7 @@ ARG PANDAS_VERSION=3.1.1
 # renovate: datasource=pypi depName=matplotlib
 ARG MATPLOTLIB_VERSION=3.11.2
 # renovate: datasource=pypi depName=ruff
-ARG RUFF_VERSION=0.17.5
+ARG RUFF_VERSION=0.17.6
 # renovate: datasource=pypi depName=uv
 ARG UV_VERSION=0.13.10
 # renovate: datasource=pypi depName=debugpy

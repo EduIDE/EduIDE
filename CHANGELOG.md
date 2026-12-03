@@ -6,20 +6,41 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [3.1.0] - 2026-12-02
 
-### Changes
+EduIDE 3.1.0 brings **Git accounts** into the IDE: connect your GitHub or GitLab account once on the landing page, and Git in the IDE works with your private repositories without a token. The Java images also need clearly less memory.
 
-- Git accounts in the IDE: the session extension `eduide-session` 0.3.0 (EduIDE-control-plane 3.1.0) rewrites clone URLs of connected Git hosts to the session's Git route and shows a notice with the button "Approve" when a session asks for another repository; Scorpio 3.5.0 shows the Git account messages ([#251](https://github.com/EduIDE/EduIDE/pull/251))
-- File > "Back to Start Page" is now "Back to Landing Page", the status bar shows "Temporary session" instead of "Temporary workspace", and docs, comments and `AGENTS.md` follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary)
+### For users
+
+#### Students
+
+- **Git without a token.** With a connected Git account, `git clone`, `git pull` and `git push` work for the repository your session was started with. Guide: [Connect a Git account](https://eduide.github.io/Docs/student/learning/connect-git-account) ([#251](https://github.com/EduIDE/EduIDE/pull/251))
+- **Approve another repository from the IDE.** When your session needs a further private repository, the IDE shows a notice with the button "Approve". Confirm on the landing page and repeat the Git command ([#251](https://github.com/EduIDE/EduIDE/pull/251))
+- **Clear messages and a retry.** When a clone is refused, the IDE shows why (connect an account, no access, approve the repository) and offers "Retry", so you do not have to restart the session ([#251](https://github.com/EduIDE/EduIDE/pull/251))
+- **Faster Java sessions.** The Java language server uses less CPU while it imports and builds a project
+- File > "Back to Start Page" is now "Back to Landing Page", and the status bar says "Temporary session" instead of "Temporary workspace"
+
+#### Instructors
+
+- Exercises started from Artemis are found again after a session restart when students use Git accounts, instead of the message that the exercise was not cloned
+
+#### Administrators
+
+- **Less memory per Java session.** The Java language server needs about 250 to 450 MB less memory once idle. Details: [docs/java-image-memory-tuning.md](https://github.com/EduIDE/EduIDE/blob/v3.1.0/docs/java-image-memory-tuning.md)
+- Git accounts need EduIDE-control-plane 3.1.0 and a configured Git provider. Without one, the images behave as before. Guide: [Git accounts for administrators](https://eduide.github.io/Docs/admins/platform/git-accounts)
+
+### Security
+
+- `tar` 7.5.24 ([#265](https://github.com/EduIDE/EduIDE/pull/265))
+- `cross-spawn` 7 ([#264](https://github.com/EduIDE/EduIDE/pull/264))
+- `js-yaml` resolves to 4.3.2 for every package that asks for version 4; a stale pin had forced 3.x on some ([#266](https://github.com/EduIDE/EduIDE/pull/266))
 
 ### Dependencies
 
-- scorpio 3.4.1 -> 3.5.0: shows the messages of the Git accounts proxy, offers "Retry", finds the session repository again after a restart ([#251](https://github.com/EduIDE/EduIDE/pull/251), [3.5.0](https://github.com/EduIDE/scorpio/releases/tag/v3.5.0))
-- eduide-session 0.3.0 from EduIDE-control-plane 3.1.0 ([#251](https://github.com/EduIDE/EduIDE/pull/251))
-- tar 7 pins move to 7.5.24 ([#265](https://github.com/EduIDE/EduIDE/pull/265))
+- Scorpio 3.4.1 -> 3.5.0 ([release notes](https://github.com/EduIDE/scorpio/releases/tag/v3.5.0))
+- `eduide-session` 0.3.0, from EduIDE-control-plane 3.1.0 ([release notes](https://github.com/EduIDE/EduIDE-control-plane/releases/tag/v3.1.0))
 
-### Fixes
+### Other
 
-- The Java language server in the Java images needs about 250 to 450 MB less memory once idle and less CPU for import and build: it compiles with C1 only, runs full periodic collections, and uses compact object headers and native heap trimming ([docs/java-image-memory-tuning.md](docs/java-image-memory-tuning.md))
+- Docs, comments and `AGENTS.md` follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary)
 
 ## [3.0.1] - 2026-11-23
 

@@ -8,7 +8,8 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 #### Students
 
-- **No more lost tab on Cmd+W / Ctrl+W.** The browser now asks before it closes or leaves the IDE tab. Browsers reserve Cmd+W / Ctrl+W for closing the tab, so close the current file with Alt+W instead. You can turn the question off with the setting `application.confirmExit` (`ifRequired` asks only for unsaved changes)
+- **No more lost tab on Cmd+W / Ctrl+W.** The browser now asks before it closes or leaves the IDE tab. Browsers reserve Cmd+W / Ctrl+W for closing the tab, so close the current file with Alt+W instead. You can turn the question off with the setting `application.confirmExit` (`ifRequired` asks only for unsaved changes) ([#271](https://github.com/EduIDE/EduIDE/pull/271))
+- **The usual shortcuts in the app and in full screen.** In EduIDE installed as an app, and in the new full screen with all shortcuts (Chrome and Edge: the button in the top right corner or View > Appearance > "Full Screen with All Shortcuts"), Ctrl/Cmd+W closes the file, Ctrl/Cmd+N creates a file and Ctrl/Cmd+Shift+T reopens a closed file. In a browser tab the browser keeps these keys, so Alt+W, Alt+N and Alt+Shift+T stay the shortcuts there. A one-time tip in the IDE explains this and disappears after 15 seconds. Guide: [Keyboard Shortcuts](https://eduide.github.io/Docs/student/getting-started/keyboard-shortcuts) ([#272](https://github.com/EduIDE/EduIDE/pull/272))
 
 ## [3.1.0] - 2026-12-02
 

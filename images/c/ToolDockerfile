@@ -53,7 +53,7 @@ WORKDIR /home/theia
 
 # Configure to skip download of puppeteer
 ENV PUPPETEER_SKIP_DOWNLOAD=true
-# node-gyp uses this image's headers; its header download hangs with tar 8 (nodejs/node-gyp#3396)
+# node-gyp uses this image's headers; its header download fails with tar 8 (nodejs/node-gyp#3396)
 ENV npm_config_nodedir=/usr/local
 
 # Copy required configuration files

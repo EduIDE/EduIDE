@@ -77,7 +77,7 @@ A temporary stage to download and prepare language-specific plugins/extensions.
 **Key steps in this phase:**
 
 - Install `jq` for JSON merging
-- Set `ENV npm_config_nodedir=/usr/local` so node-gyp uses the image's Node headers (its header download hangs with tar 8)
+- Set `ENV npm_config_nodedir=/usr/local` so node-gyp uses the image's Node headers (its header download fails with tar 8)
 - Copy the base `package.json` and your language image's `package.json.patch`
 - Merge them using `jq` to create the final `package.json` with language-specific plugins
 - Copy necessary scripts and configs from the base image

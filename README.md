@@ -98,6 +98,14 @@ docker compose -f docker-compose.images.yml up java-17-standalone     # http://1
 
 Each language has a host port; see `docker-compose.images.yml`.
 
+To run `yarn install` on your machine instead, point node-gyp at your Node
+headers. Its header download breaks with tar 8 until nodejs/node-gyp#3396 is
+released:
+
+```sh
+npm_config_nodedir="$(dirname "$(dirname "$(which node)")")" yarn install
+```
+
 **Adding a language** takes: one edition-agnostic `images/<lang>/ToolDockerfile`,
 a `package.json.patch` listing only the plugin overrides, a `templates/`
 folder, two services in `docker-compose.images.yml` (one per edition) and two

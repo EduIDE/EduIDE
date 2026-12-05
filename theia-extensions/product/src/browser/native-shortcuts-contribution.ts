@@ -24,6 +24,7 @@ import { APP_WINDOW_DISPLAY_MODES, isAppWindow } from './native-shortcuts';
 
 export const NATIVE_SHORTCUTS_CONTEXT_KEY = 'eduideNativeShortcuts';
 const TIP_SHOWN_KEY = 'eduide.nativeShortcutsTipShown';
+const APP_WINDOW_KEY = 'eduide.appWindow';
 // Long enough to read the tip, short enough that nobody has to close it
 const TIP_TIMEOUT_MS = 15000;
 
@@ -58,8 +59,9 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
 
     protected contextKey: ContextKey<boolean>;
     protected keyboardLocked = false;
-    // An app window in OS full screen reports display-mode fullscreen, so remember that we were one
-    protected appWindow = false;
+    // An app window in OS full screen reports display-mode fullscreen, so remember that we were one.
+    // sessionStorage survives a reload and belongs to this window only, a browser tab never gets it.
+    protected appWindow = sessionStorage.getItem(APP_WINDOW_KEY) === 'true';
     protected readonly fullScreenButton = document.createElement('button');
     protected readonly appWindowQueries = APP_WINDOW_DISPLAY_MODES.map(mode => window.matchMedia(`(display-mode: ${mode})`));
 
@@ -138,7 +140,12 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
         }
         try {
             await this.keyboard?.lock();
-            this.keyboardLocked = true;
+            // Full screen may have ended while the lock was pending
+            if (document.fullscreenElement) {
+                this.keyboardLocked = true;
+            } else {
+                this.keyboard?.unlock();
+            }
         } catch (error) {
             // Declined permission or unsupported: full screen still works, the browser keeps its shortcuts
             console.warn('Keyboard Lock failed', error);
@@ -175,7 +182,10 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
 
     protected update(): void {
         this.updateFullScreenButton();
-        this.appWindow ||= isAppWindow(mode => window.matchMedia(`(display-mode: ${mode})`).matches);
+        if (!this.appWindow && isAppWindow(mode => window.matchMedia(`(display-mode: ${mode})`).matches)) {
+            this.appWindow = true;
+            sessionStorage.setItem(APP_WINDOW_KEY, 'true');
+        }
         this.contextKey?.set(this.appWindow || this.keyboardLocked);
     }
 }

@@ -9,21 +9,17 @@
 
 import * as assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nativeShortcutsActive } from './native-shortcuts';
+import { isAppWindow } from './native-shortcuts';
 
 const displayMode = (current: string) => (mode: string): boolean => mode === current;
 
-test('a normal browser tab keeps the browser shortcuts', () => {
-    assert.equal(nativeShortcutsActive(displayMode('browser'), false), false);
-    assert.equal(nativeShortcutsActive(displayMode('fullscreen'), false), false);
+test('a normal browser tab is no app window, also in full screen', () => {
+    assert.equal(isAppWindow(displayMode('browser')), false);
+    assert.equal(isAppWindow(displayMode('fullscreen')), false);
 });
 
-test('an installed app window gets the native shortcuts', () => {
-    assert.equal(nativeShortcutsActive(displayMode('standalone'), false), true);
-    assert.equal(nativeShortcutsActive(displayMode('minimal-ui'), false), true);
-    assert.equal(nativeShortcutsActive(displayMode('window-controls-overlay'), false), true);
-});
-
-test('a full screen with Keyboard Lock gets the native shortcuts', () => {
-    assert.equal(nativeShortcutsActive(displayMode('browser'), true), true);
+test('an installed app window is one in every app display mode', () => {
+    assert.equal(isAppWindow(displayMode('standalone')), true);
+    assert.equal(isAppWindow(displayMode('minimal-ui')), true);
+    assert.equal(isAppWindow(displayMode('window-controls-overlay')), true);
 });

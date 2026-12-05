@@ -12,13 +12,13 @@ import { CommonCommands, CommonMenus } from '@theia/core/lib/browser/common-fron
 import { FrontendApplicationContribution } from '@theia/core/lib/browser/frontend-application-contribution';
 import { KeybindingContribution, KeybindingRegistry } from '@theia/core/lib/browser/keybinding';
 import { ContextKey, ContextKeyService } from '@theia/core/lib/browser/context-key-service';
-import { StorageService } from '@theia/core/lib/browser/storage-service';
 import { Command, CommandContribution, CommandRegistry } from '@theia/core/lib/common/command';
 import { MenuContribution, MenuModelRegistry } from '@theia/core/lib/common/menu';
 import { MessageService } from '@theia/core/lib/common/message-service';
 import { nls } from '@theia/core/lib/common/nls';
+import { isOSX } from '@theia/core/lib/common/os';
 import { EditorCommands } from '@theia/editor/lib/browser/editor-command';
-import { APP_WINDOW_DISPLAY_MODES, nativeShortcutsActive } from './native-shortcuts';
+import { APP_WINDOW_DISPLAY_MODES, isAppWindow } from './native-shortcuts';
 
 export const NATIVE_SHORTCUTS_CONTEXT_KEY = 'eduideNativeShortcuts';
 const TIP_SHOWN_KEY = 'eduide.nativeShortcutsTipShown';
@@ -46,14 +46,13 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
     @inject(ContextKeyService)
     protected readonly contextKeyService: ContextKeyService;
 
-    @inject(StorageService)
-    protected readonly storageService: StorageService;
-
     @inject(MessageService)
     protected readonly messageService: MessageService;
 
     protected contextKey: ContextKey<boolean>;
     protected keyboardLocked = false;
+    // An app window in OS full screen reports display-mode fullscreen, so remember that we were one
+    protected appWindow = false;
     protected readonly appWindowQueries = APP_WINDOW_DISPLAY_MODES.map(mode => window.matchMedia(`(display-mode: ${mode})`));
 
     initialize(): void {
@@ -61,6 +60,7 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
         this.appWindowQueries.forEach(query => query.addEventListener('change', () => this.update()));
         document.addEventListener('fullscreenchange', () => {
             if (!document.fullscreenElement) {
+                this.keyboard?.unlock();
                 this.keyboardLocked = false;
             }
             this.update();
@@ -74,15 +74,19 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
     }
 
     protected async showTipOnce(): Promise<void> {
-        if (this.contextKey.get() || await this.storageService.getData<boolean>(TIP_SHOWN_KEY)) {
+        // Plain localStorage: Theia's StorageService prefixes keys with the URL path, which differs per session
+        if (this.contextKey.get() || localStorage.getItem(TIP_SHOWN_KEY)) {
             return;
         }
-        await this.storageService.setData(TIP_SHOWN_KEY, true);
+        localStorage.setItem(TIP_SHOWN_KEY, 'true');
         const fullScreen = nls.localize('eduide/nativeShortcuts/fullScreenAction', 'Full Screen');
-        const action = await this.messageService.info(nls.localize('eduide/nativeShortcuts/tip',
-            'Tip: In a browser tab, Ctrl/Cmd+W closes the tab, not the file. Close files with Alt+W. ' +
-            'For the usual shortcuts, install EduIDE as an app or use View > Appearance > Full Screen with All Shortcuts.'),
-            ...(this.keyboard ? [fullScreen] : []));
+        const tip = this.keyboard
+            ? nls.localize('eduide/nativeShortcuts/tip',
+                'Tip: In a browser tab, Ctrl/Cmd+W closes the tab, not the file. Close files with Alt+W. ' +
+                'For the usual shortcuts, install EduIDE as an app or use View > Appearance > Full Screen with All Shortcuts.')
+            : nls.localize('eduide/nativeShortcuts/tipWithoutKeyboardLock',
+                'Tip: In a browser tab, Ctrl/Cmd+W closes the tab, not the file. Close files with Alt+W.');
+        const action = await this.messageService.info(tip, ...(this.keyboard ? [fullScreen] : []));
         if (action === fullScreen) {
             await this.toggleFullScreen();
         }
@@ -106,9 +110,11 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
 
     registerKeybindings(keybindings: KeybindingRegistry): void {
         const when = NATIVE_SHORTCUTS_CONTEXT_KEY;
+        // On Linux and Windows the shell in the terminal keeps Ctrl+W (delete word) and Ctrl+N (next history entry)
+        const outsideTerminal = isOSX ? when : `${when} && !terminalFocus`;
         keybindings.registerKeybindings(
-            { command: CommonCommands.CLOSE_MAIN_TAB.id, keybinding: 'ctrlcmd+w', when },
-            { command: CommonCommands.NEW_UNTITLED_TEXT_FILE.id, keybinding: 'ctrlcmd+n', when },
+            { command: CommonCommands.CLOSE_MAIN_TAB.id, keybinding: 'ctrlcmd+w', when: outsideTerminal },
+            { command: CommonCommands.NEW_UNTITLED_TEXT_FILE.id, keybinding: 'ctrlcmd+n', when: outsideTerminal },
             { command: EditorCommands.REOPEN_CLOSED_EDITOR.id, keybinding: 'ctrlcmd+shift+t', when }
         );
     }
@@ -140,6 +146,7 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
     }
 
     protected update(): void {
-        this.contextKey?.set(nativeShortcutsActive(mode => window.matchMedia(`(display-mode: ${mode})`).matches, this.keyboardLocked));
+        this.appWindow ||= isAppWindow(mode => window.matchMedia(`(display-mode: ${mode})`).matches);
+        this.contextKey?.set(this.appWindow || this.keyboardLocked);
     }
 }

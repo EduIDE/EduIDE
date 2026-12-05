@@ -11,9 +11,9 @@
 export const APP_WINDOW_DISPLAY_MODES = ['standalone', 'minimal-ui', 'window-controls-overlay'];
 
 /**
- * Browsers hand Ctrl/Cmd+W, +N and +Shift+T to the page only in an installed app window
- * or in a full screen with Keyboard Lock.
+ * Browsers hand Ctrl/Cmd+W, +N and +Shift+T to the page in an installed app window.
+ * A normal tab, also in full screen, keeps them.
  */
-export function nativeShortcutsActive(displayModeMatches: (mode: string) => boolean, keyboardLocked: boolean): boolean {
-    return keyboardLocked || APP_WINDOW_DISPLAY_MODES.some(displayModeMatches);
+export function isAppWindow(displayModeMatches: (mode: string) => boolean): boolean {
+    return APP_WINDOW_DISPLAY_MODES.some(displayModeMatches);
 }

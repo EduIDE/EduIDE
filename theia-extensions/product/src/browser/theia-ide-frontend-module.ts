@@ -25,6 +25,8 @@ import { DebugToolbarContribution } from './toolbar/debug-toolbar-contribution';
 import { RefactorToolbarContribution } from './toolbar/refactor-toolbar-contribution';
 import { TabBarToolbarContribution } from '@theia/core/lib/browser/shell/tab-bar-toolbar';
 import { MiniBrowserFrontendSecurityWarnings } from '@theia/mini-browser/lib/browser/mini-browser-frontend-security-warnings';
+import { KeybindingContribution } from '@theia/core/lib/browser/keybinding';
+import { NativeShortcutsContribution } from './native-shortcuts-contribution';
 import { WebviewFrontendSecurityWarnings } from '@theia/plugin-ext/lib/main/browser/webview/webview-frontend-security-warnings';
 
 // The images set THEIA_WEBVIEW_EXTERNAL_ENDPOINT and THEIA_MINI_BROWSER_HOST_PATTERN to the fixed
@@ -75,6 +77,12 @@ export default new ContainerModule((bind, _unbind, isBound, rebind) => {
     } else {
         bind(AIActivationService).toService(DisabledAIActivationService);
     }
+
+    // VS Code shortcuts where the browser hands them over: installed app, full screen with Keyboard Lock
+    bind(NativeShortcutsContribution).toSelf().inSingletonScope();
+    [FrontendApplicationContribution, CommandContribution, MenuContribution, KeybindingContribution].forEach(serviceIdentifier =>
+        bind(serviceIdentifier).toService(NativeShortcutsContribution)
+    );
 
     // Task run toolbar button
     bind(TaskToolbarContribution).toSelf().inSingletonScope();

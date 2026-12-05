@@ -4,6 +4,12 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+### For users
+
+#### Students
+
+- **The usual shortcuts in the app and in full screen.** In EduIDE installed as an app, and in the new View > Appearance > "Full Screen with All Shortcuts" (Chrome and Edge), Ctrl/Cmd+W closes the file, Ctrl/Cmd+N creates a file and Ctrl/Cmd+Shift+T reopens a closed file. In a browser tab the browser keeps these keys, so Alt+W, Alt+N and Alt+Shift+T stay the shortcuts there. A one-time tip in the IDE explains this
+
 ## [3.1.0] - 2026-12-02
 
 EduIDE 3.1.0 brings **Git accounts** into the IDE: connect your GitHub or GitLab account once on the landing page, and Git in the IDE works with your private repositories without a token. The Java images also need clearly less memory.

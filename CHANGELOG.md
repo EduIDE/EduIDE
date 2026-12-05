@@ -4,6 +4,12 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+### For users
+
+#### Students
+
+- **No more lost tab on Cmd+W / Ctrl+W.** The browser now asks before it closes or leaves the IDE tab. Browsers reserve Cmd+W / Ctrl+W for closing the tab, so close the current file with Alt+W instead. You can turn the question off with the setting `application.confirmExit` (`ifRequired` asks only for unsaved changes)
+
 ## [3.1.0] - 2026-12-02
 
 EduIDE 3.1.0 brings **Git accounts** into the IDE: connect your GitHub or GitLab account once on the landing page, and Git in the IDE works with your private repositories without a token. The Java images also need clearly less memory.

@@ -30,6 +30,9 @@ WORKDIR /home/theia
 # Configure to skip download of puppeteer
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 
+# node-gyp takes the headers from this image instead of downloading them: its download fails with tar 8 (nodejs/node-gyp#3396)
+ENV npm_config_nodedir=/usr/local
+
 # Copy only dependency manifests (including yarn.lock for deterministic installs)
 COPY lerna.json ./
 COPY yarn.lock ./

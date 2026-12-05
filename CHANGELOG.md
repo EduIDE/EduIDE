@@ -8,7 +8,7 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 #### Students
 
-- **The usual shortcuts in the app and in full screen.** In EduIDE installed as an app, and in the new View > Appearance > "Full Screen with All Shortcuts" (Chrome and Edge), Ctrl/Cmd+W closes the file, Ctrl/Cmd+N creates a file and Ctrl/Cmd+Shift+T reopens a closed file. In a browser tab the browser keeps these keys, so Alt+W, Alt+N and Alt+Shift+T stay the shortcuts there. A one-time tip in the IDE explains this
+- **The usual shortcuts in the app and in full screen.** In EduIDE installed as an app, and in the new full screen with all shortcuts (Chrome and Edge: the button in the top right corner or View > Appearance > "Full Screen with All Shortcuts"), Ctrl/Cmd+W closes the file, Ctrl/Cmd+N creates a file and Ctrl/Cmd+Shift+T reopens a closed file. In a browser tab the browser keeps these keys, so Alt+W, Alt+N and Alt+Shift+T stay the shortcuts there. A one-time tip in the IDE explains this and disappears after 15 seconds
 
 ## [3.1.0] - 2026-12-02
 

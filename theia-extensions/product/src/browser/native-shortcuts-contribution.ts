@@ -10,6 +10,8 @@
 import { inject, injectable } from '@theia/core/shared/inversify';
 import { CommonCommands, CommonMenus } from '@theia/core/lib/browser/common-frontend-contribution';
 import { FrontendApplicationContribution } from '@theia/core/lib/browser/frontend-application-contribution';
+import { ApplicationShell } from '@theia/core/lib/browser/shell/application-shell';
+import { Widget } from '@theia/core/lib/browser/widgets/widget';
 import { KeybindingContribution, KeybindingRegistry } from '@theia/core/lib/browser/keybinding';
 import { ContextKey, ContextKeyService } from '@theia/core/lib/browser/context-key-service';
 import { Command, CommandContribution, CommandRegistry } from '@theia/core/lib/common/command';
@@ -22,6 +24,8 @@ import { APP_WINDOW_DISPLAY_MODES, isAppWindow } from './native-shortcuts';
 
 export const NATIVE_SHORTCUTS_CONTEXT_KEY = 'eduideNativeShortcuts';
 const TIP_SHOWN_KEY = 'eduide.nativeShortcutsTipShown';
+// Long enough to read the tip, short enough that nobody has to close it
+const TIP_TIMEOUT_MS = 15000;
 
 export namespace NativeShortcutsCommands {
     export const FULL_SCREEN: Command = Command.toLocalizedCommand({
@@ -49,10 +53,14 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
     @inject(MessageService)
     protected readonly messageService: MessageService;
 
+    @inject(ApplicationShell)
+    protected readonly shell: ApplicationShell;
+
     protected contextKey: ContextKey<boolean>;
     protected keyboardLocked = false;
     // An app window in OS full screen reports display-mode fullscreen, so remember that we were one
     protected appWindow = false;
+    protected readonly fullScreenButton = document.createElement('button');
     protected readonly appWindowQueries = APP_WINDOW_DISPLAY_MODES.map(mode => window.matchMedia(`(display-mode: ${mode})`));
 
     initialize(): void {
@@ -69,27 +77,20 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
     }
 
     onStart(): void {
-        // Not awaited: the tip stays open until the user closes it and must not hold up the start
-        this.showTipOnce();
-    }
-
-    protected async showTipOnce(): Promise<void> {
+        this.addFullScreenButton();
         // Plain localStorage: Theia's StorageService prefixes keys with the URL path, which differs per session
         if (this.contextKey.get() || localStorage.getItem(TIP_SHOWN_KEY)) {
             return;
         }
         localStorage.setItem(TIP_SHOWN_KEY, 'true');
-        const fullScreen = nls.localize('eduide/nativeShortcuts/fullScreenAction', 'Full Screen');
         const tip = this.keyboard
             ? nls.localize('eduide/nativeShortcuts/tip',
                 'Tip: In a browser tab, Ctrl/Cmd+W closes the tab, not the file. Close files with Alt+W. ' +
                 'For the usual shortcuts, install EduIDE as an app or use View > Appearance > Full Screen with All Shortcuts.')
             : nls.localize('eduide/nativeShortcuts/tipWithoutKeyboardLock',
                 'Tip: In a browser tab, Ctrl/Cmd+W closes the tab, not the file. Close files with Alt+W.');
-        const action = await this.messageService.info(tip, ...(this.keyboard ? [fullScreen] : []));
-        if (action === fullScreen) {
-            await this.toggleFullScreen();
-        }
+        // No action button: Theia keeps notifications with actions open until they are clicked
+        this.messageService.info(tip, { timeout: TIP_TIMEOUT_MS });
     }
 
     registerCommands(commands: CommandRegistry): void {
@@ -145,7 +146,35 @@ export class NativeShortcutsContribution implements FrontendApplicationContribut
         this.update();
     }
 
+    /** Top right corner of the window, next to the menu bar. */
+    protected addFullScreenButton(): void {
+        if (!this.keyboard) {
+            return;
+        }
+        const widget = new Widget({ node: this.fullScreenButton });
+        widget.id = 'eduide-full-screen-button';
+        widget.addClass('eduide-full-screen-button');
+        this.fullScreenButton.addEventListener('click', () => this.toggleFullScreen());
+        this.shell.topPanel.addWidget(widget);
+        this.updateFullScreenButton();
+    }
+
+    protected updateFullScreenButton(): void {
+        const fullScreen = !!document.fullscreenElement;
+        this.fullScreenButton.classList.add('codicon');
+        this.fullScreenButton.classList.toggle('codicon-screen-full', !fullScreen);
+        this.fullScreenButton.classList.toggle('codicon-screen-normal', fullScreen);
+        const tooltip = fullScreen
+            ? nls.localize('eduide/nativeShortcuts/exitFullScreenTooltip', 'Leave full screen. The browser takes Ctrl/Cmd+W, +N and +Shift+T back.')
+            : nls.localize('eduide/nativeShortcuts/enterFullScreenTooltip',
+                'Full screen with all shortcuts: Ctrl/Cmd+W closes the file instead of the browser tab, ' +
+                'Ctrl/Cmd+N creates a file, Ctrl/Cmd+Shift+T reopens a closed file. Hold Esc to leave.');
+        this.fullScreenButton.title = tooltip;
+        this.fullScreenButton.setAttribute('aria-label', tooltip);
+    }
+
     protected update(): void {
+        this.updateFullScreenButton();
         this.appWindow ||= isAppWindow(mode => window.matchMedia(`(display-mode: ${mode})`).matches);
         this.contextKey?.set(this.appWindow || this.keyboardLocked);
     }

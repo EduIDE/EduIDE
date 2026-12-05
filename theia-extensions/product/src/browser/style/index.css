@@ -124,3 +124,23 @@ ul.theia-aboutExtensions {
     width: 200px;
     height: 200px;
 }
+
+/* Full screen button in the top right corner, see native-shortcuts-contribution.ts */
+.eduide-full-screen-button {
+    margin-left: auto;
+    align-self: center;
+    background: none;
+    border: none;
+    color: var(--theia-titleBar-activeForeground);
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.eduide-full-screen-button:hover {
+    background: var(--theia-toolbar-hoverBackground);
+}
+
+.eduide-full-screen-button:focus-visible {
+    outline: 1px solid var(--theia-focusBorder);
+}

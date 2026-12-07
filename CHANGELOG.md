@@ -4,12 +4,29 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-07
+
+EduIDE 3.2.0 keeps your work from closing by accident: the browser asks before it closes the IDE tab, and EduIDE installed as an app gets the usual VS Code shortcuts.
+
 ### For users
 
 #### Students
 
 - **No more lost tab on Cmd+W / Ctrl+W.** The browser now asks before it closes or leaves the IDE tab. Browsers reserve Cmd+W / Ctrl+W for closing the tab, so close the current file with Alt+W instead. You can turn the question off with the setting `application.confirmExit` (`ifRequired` asks only for unsaved changes) ([#271](https://github.com/EduIDE/EduIDE/pull/271))
 - **The usual shortcuts in the app and in full screen.** In EduIDE installed as an app, and in the new full screen with all shortcuts (Chrome and Edge: the button in the top right corner or View > Appearance > "Full Screen with All Shortcuts"), Ctrl/Cmd+W closes the file, Ctrl/Cmd+N creates a file and Ctrl/Cmd+Shift+T reopens a closed file. In a browser tab the browser keeps these keys, so Alt+W, Alt+N and Alt+Shift+T stay the shortcuts there. A one-time tip in the IDE explains this and disappears after 15 seconds. Guide: [Keyboard Shortcuts](https://eduide.github.io/Docs/student/getting-started/keyboard-shortcuts) ([#272](https://github.com/EduIDE/EduIDE/pull/272))
+
+#### Instructors
+
+- **Tell your students about the new question before closing.** The browser now asks "Leave site?" when a student closes the IDE tab or presses Cmd+W / Ctrl+W. This is new and intended, not an error ([#271](https://github.com/EduIDE/EduIDE/pull/271))
+
+### Security
+
+- tar 8.1.3 (16 advisories fixed only in tar 8). node-gyp now uses the Node headers the image ships and no longer downloads them ([#270](https://github.com/EduIDE/EduIDE/pull/270))
+- cross-spawn 7.1.2 ([#267](https://github.com/EduIDE/EduIDE/pull/267)), dompurify 3.5.1 (`SAFE_FOR_TEMPLATES` bypass, [#269](https://github.com/EduIDE/EduIDE/pull/269)), engine.io 6.6.13 (GHSA-c8pq-854x-25q2, high, denial of service) and terser 5.51.4 ([#278](https://github.com/EduIDE/EduIDE/pull/278))
+
+### Development
+
+- Release notes are grouped by reader: users by role, security, dependencies, development, other ([#268](https://github.com/EduIDE/EduIDE/pull/268))
 
 ## [3.1.0] - 2026-12-02
 

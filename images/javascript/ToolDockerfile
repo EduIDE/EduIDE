@@ -66,7 +66,7 @@ RUN n=0; until yarn add -W @theia/cli@1.74.1 --network-timeout 1000000 --network
 # 10.x silently no-ops on Node 22.
 # @types/node is global too, so templates can point typeRoots at /usr/local/lib/node_modules/@types.
 # renovate: datasource=npm depName=@types/node versioning=npm
-ARG TYPES_NODE_VERSION=22.20.5
+ARG TYPES_NODE_VERSION=22.20.7
 RUN npm install -g typescript@5.6.3 tsx@4.19.2 "@types/node@${TYPES_NODE_VERSION}"
 
 # Download language-specific plugins

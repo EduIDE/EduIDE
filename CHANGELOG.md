@@ -4,6 +4,16 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+### For users
+
+#### Students
+
+- **Announcements in the IDE.** When an admin announces a maintenance, a running IDE shows it as a notification with the time in your time zone of the IDE and a button for the linked page; each announcement appears once, also after a reload. Needs EduIDE-control-plane 3.3.0 ([EduIDE-control-plane#57](https://github.com/EduIDE/EduIDE-control-plane/pull/57))
+
+### Other
+
+- `eduide-session` 0.4.0, built from EduIDE-control-plane#57 (to be pinned to the 3.3.0 release commit before release)
+
 ## [3.2.0] - 2026-12-07
 
 EduIDE 3.2.0 keeps your work from closing by accident: the browser asks before it closes the IDE tab, and EduIDE installed as an app gets the usual VS Code shortcuts.

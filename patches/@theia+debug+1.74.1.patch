@@ -1,0 +1,14 @@
+diff --git a/node_modules/@theia/debug/lib/browser/debug-session.js b/node_modules/@theia/debug/lib/browser/debug-session.js
+index fd3bd47..afde7f0 100644
+--- a/node_modules/@theia/debug/lib/browser/debug-session.js
++++ b/node_modules/@theia/debug/lib/browser/debug-session.js
+@@ -389,7 +389,8 @@ let DebugSession = DebugSession_1 = class DebugSession {
+                 }
+             }
+             else {
+-                const terminateDebuggee = this.initialized && this.capabilities.supportTerminateDebuggee;
++                // EduIDE patch: a run without the debugger never reports "initialized", so Stop used to leave the program running.
++                const terminateDebuggee = (this.initialized || !!this.configuration.noDebug) && this.capabilities.supportTerminateDebuggee;
+                 try {
+                     await this.sendRequest('disconnect', { restart: isRestart, terminateDebuggee }, this.stopTimeout);
+                 }

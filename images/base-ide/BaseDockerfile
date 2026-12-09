@@ -43,6 +43,8 @@ COPY theia-extensions/product/package.json theia-extensions/product/
 COPY theia-extensions/customization/package.json theia-extensions/customization/
 # Copy scripts needed for plugin download hooks
 COPY scripts/ ./scripts/
+# Patches to Theia packages, applied by the postinstall script of yarn install (docs/theia-patches.md)
+COPY patches/ ./patches/
 
 # Merge the base package.json with the patch, but replace `theiaPlugins`
 # so the patch fully controls the runtime plugin set.

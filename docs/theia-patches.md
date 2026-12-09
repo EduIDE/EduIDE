@@ -31,6 +31,8 @@ Run a Java image, set a breakpoint in a test and in `main`, and compare the JVM 
 | "Debug Test", lens "Debug", Ctrl+Alt+Shift+R | `-agentlib:jdwp`, stops at the breakpoint |
 | Ctrl+Alt+X (or Stop in the Debug view) during any of them | the process is gone within seconds |
 
+The lenses must sit directly above the test class and the test method, and Ctrl+Alt+R on the line of the method name must run only that method. Theia 1.74.1 hands out test ranges with lines counted from 1 instead of 0; `run-shortcuts-contribution.ts` relies on that, so a Theia release that corrects it moves the lenses one line up.
+
 For the reconnect patch: `docker pause` the container for two minutes, `docker unpause` it, then run a test. The "Connection to your session lost" dialog must appear and close by itself, and the IDE must react again without a reload.
 
 CI installs with `--ignore-scripts` in `extension-tests.yml`, so the patches are only applied in the image build (`images/base-ide/BaseDockerfile` copies `patches/` before `yarn install`).

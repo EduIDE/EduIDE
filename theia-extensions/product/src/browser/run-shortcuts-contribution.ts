@@ -135,7 +135,7 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
 
     protected runAtCursor(kind: TestRunProfileKind): void {
         const editor = this.editorManager.currentEditor?.editor;
-        const tests = editor ? testsAtLine(this.roots(), editor.uri.toString(), editor.cursor.line) : [];
+        const tests = editor ? testsAtLine(this.roots(), editor.uri.toString(), editor.cursor.line + 1) : [];
         if (tests.length > 0) {
             this.testService.runTests(kind, tests);
         } else {
@@ -168,8 +168,9 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
 
     protected lenses(uri: string): monaco.languages.CodeLens[] {
         return testsInFile(this.roots(), uri).filter(test => test.range).flatMap(test => {
+            // Theia 1.74.1 hands out test ranges with lines counted from 1, as Monaco does (the editor cursor counts from 0)
             const line = test.range!.start.line;
-            const range = new monaco.Range(line + 1, 1, line + 1, 1);
+            const range = new monaco.Range(line, 1, line, 1);
             return [
                 { range, command: { id: RunShortcutsCommands.RUN_AT_LINE.id, title: nls.localizeByDefault('Run Test'), arguments: [uri, line] } },
                 { range, command: { id: RunShortcutsCommands.DEBUG_AT_LINE.id, title: nls.localizeByDefault('Debug Test'), arguments: [uri, line] } }

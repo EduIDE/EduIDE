@@ -8,7 +8,7 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 #### Students
 
-- **"Run" no longer starts the debugger.** "Run Test" in the Testing view and "Run" above `main` used to stop at breakpoints and switch to the Debug view, as if you had chosen "Debug". Run now runs, Debug debugs, and Stop ends a run that was started without the debugger.
+- **"Run" no longer starts the debugger.** "Run Test" in the Testing view and "Run" above `main` used to stop at breakpoints and switch to the Debug view, as if you had chosen "Debug". Run now runs, Debug debugs, Stop ends a run that was started without the debugger, and a finished run no longer stays listed as running.
 - **Start a test from the editor.** Java test files show "Run Test | Debug Test" above every test class and test method.
 - **Shortcuts without function keys.** Ctrl+Alt+R runs the test at the cursor, or the program when the file has no tests. Ctrl+Alt+Shift+R does the same with the debugger. Ctrl+Alt+K runs the tests of the current file, Ctrl+Alt+G all tests (add Shift to debug), Ctrl+Alt+Y repeats the last run and Ctrl+Alt+X stops what is running. On a Mac it is the Control key, not Command. All of them are in the Run menu.
 - **The IDE says so when it loses the connection.** After ten seconds without a connection a dialog explains what happened (network, expired login or ended session) and offers a reload. Before, the editor still accepted typing while saving, the terminal and code assistance silently stopped.

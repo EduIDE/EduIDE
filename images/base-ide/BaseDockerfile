@@ -4,7 +4,7 @@
 # inherit it from this image's /home/theia.
 ARG EDUIDE_SESSION_REPO=https://github.com/EduIDE/EduIDE-control-plane
 # EduIDE-control-plane v3.1.0 (eduide-session 0.3.0). Bump together with the control plane release.
-ARG EDUIDE_SESSION_COMMIT=1431bc9350660cec751d7dd8ec36a0f4e1b6e016
+ARG EDUIDE_SESSION_COMMIT=5616c43d23680e0d2e6bfc15d7692a0b5e0ed22d
 
 FROM node:22-trixie AS eduide-session
 ARG EDUIDE_SESSION_REPO

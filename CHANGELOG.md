@@ -4,6 +4,10 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+### Fixes
+
+- **The browser tab shows the EduIDE logo.** The IDE tab used the old Theia icon as its favicon and now shows the EduIDE logo, in the same proportions as on the landing page
+
 ## [3.2.0] - 2026-12-07
 
 EduIDE 3.2.0 keeps your work from closing by accident: the browser asks before it closes the IDE tab, and EduIDE installed as an app gets the usual VS Code shortcuts.

@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 FROM ubuntu:26.04 AS go-toolchain
 
 # renovate: datasource=golang-version depName=go versioning=semver
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 # sha256 of the two tarballs above (https://go.dev/dl/). Renovate bumps only
 # GO_VERSION: update these with it, the build fails on a mismatch.
 ARG GO_SHA256_AMD64=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840

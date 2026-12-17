@@ -8,6 +8,10 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 - **The browser tab shows the EduIDE logo.** The IDE tab used the old Theia icon as its favicon and now shows the EduIDE logo, in the same proportions as on the landing page
 
+### Security
+
+- Go 1.27.5 in the Go image, Gradle 9.9.4 in the Gradle templates of the Java 17 and Java 25 images, and unzipper 0.12.5 (GHSA-2756-j7rr-9464, high), used by `@theia/ffmpeg` at build time
+
 ## [3.2.0] - 2026-12-07
 
 EduIDE 3.2.0 keeps your work from closing by accident: the browser asks before it closes the IDE tab, and EduIDE installed as an app gets the usual VS Code shortcuts.

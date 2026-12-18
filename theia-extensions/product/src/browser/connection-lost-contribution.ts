@@ -50,8 +50,10 @@ export class ConnectionLostContribution implements FrontendApplicationContributi
     }
 
     protected async askToReload(): Promise<void> {
+        const outage = this.graceTimer;
         const state = await this.sessionHostState();
-        if (this.connectionStatus.currentStatus !== ConnectionStatus.OFFLINE) {
+        // The connection came back meanwhile; a new outage has its own timer and asks for itself
+        if (outage === undefined || outage !== this.graceTimer) {
             return;
         }
         this.dialog = new ConfirmDialog({

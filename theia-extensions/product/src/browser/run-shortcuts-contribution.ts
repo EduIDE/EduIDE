@@ -92,10 +92,10 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
     registerCommands(commands: CommandRegistry): void {
         const { Run, Debug } = TestRunProfileKind;
         const register = (command: Command, execute: (...args: unknown[]) => void) => commands.registerCommand(command, { execute });
-        register(RunShortcutsCommands.RUN_AT_CURSOR, () => this.remember(() => this.runAtCursor(Run)));
-        register(RunShortcutsCommands.DEBUG_AT_CURSOR, () => this.remember(() => this.runAtCursor(Debug)));
-        register(RunShortcutsCommands.RUN_FILE_TESTS, () => this.remember(() => this.runFileTests(Run)));
-        register(RunShortcutsCommands.DEBUG_FILE_TESTS, () => this.remember(() => this.runFileTests(Debug)));
+        register(RunShortcutsCommands.RUN_AT_CURSOR, () => this.rememberHere((uri, line) => this.runAtCursor(Run, uri, line)));
+        register(RunShortcutsCommands.DEBUG_AT_CURSOR, () => this.rememberHere((uri, line) => this.runAtCursor(Debug, uri, line)));
+        register(RunShortcutsCommands.RUN_FILE_TESTS, () => this.rememberHere(uri => this.runFileTests(Run, uri)));
+        register(RunShortcutsCommands.DEBUG_FILE_TESTS, () => this.rememberHere(uri => this.runFileTests(Debug, uri)));
         register(RunShortcutsCommands.RUN_ALL_TESTS, () => this.remember(() => this.testService.runAllTests(Run)));
         register(RunShortcutsCommands.DEBUG_ALL_TESTS, () => this.remember(() => this.testService.runAllTests(Debug)));
         register(RunShortcutsCommands.REPEAT, () => (this.lastRun ?? (() => this.commands.executeCommand(RunShortcutsCommands.RUN_AT_CURSOR.id)))());
@@ -123,7 +123,8 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
     registerMenus(menus: MenuModelRegistry): void {
         [
             RunShortcutsCommands.RUN_AT_CURSOR, RunShortcutsCommands.DEBUG_AT_CURSOR,
-            RunShortcutsCommands.RUN_FILE_TESTS, RunShortcutsCommands.RUN_ALL_TESTS,
+            RunShortcutsCommands.RUN_FILE_TESTS, RunShortcutsCommands.DEBUG_FILE_TESTS,
+            RunShortcutsCommands.RUN_ALL_TESTS, RunShortcutsCommands.DEBUG_ALL_TESTS,
             RunShortcutsCommands.REPEAT, RunShortcutsCommands.STOP
         ].forEach((command, index) => menus.registerMenuAction(RUN_MENU_TESTS, { commandId: command.id, order: String(index) }));
     }
@@ -133,9 +134,17 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
         run();
     }
 
-    protected runAtCursor(kind: TestRunProfileKind): void {
+    /** Remembers the run together with the file and line the cursor is on now, so that a repeat does not follow the cursor. */
+    protected rememberHere(run: (uri: string | undefined, line: number) => void): void {
         const editor = this.editorManager.currentEditor?.editor;
-        const tests = editor ? testsAtLine(this.roots(), editor.uri.toString(), editor.cursor.line + 1) : [];
+        const uri = editor?.uri.toString();
+        // Theia 1.74.1 hands out test ranges with lines counted from 1; the editor cursor counts from 0
+        const line = editor ? editor.cursor.line + 1 : 0;
+        this.remember(() => run(uri, line));
+    }
+
+    protected runAtCursor(kind: TestRunProfileKind, uri: string | undefined, line: number): void {
+        const tests = uri ? testsAtLine(this.roots(), uri, line) : [];
         if (tests.length > 0) {
             this.testService.runTests(kind, tests);
         } else {
@@ -144,8 +153,7 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
         }
     }
 
-    protected runFileTests(kind: TestRunProfileKind): void {
-        const uri = this.editorManager.currentEditor?.editor.uri.toString();
+    protected runFileTests(kind: TestRunProfileKind, uri: string | undefined): void {
         this.testService.runTests(kind, uri ? topLevelTestsInFile(this.roots(), uri) : []);
     }
 
@@ -168,7 +176,7 @@ export class RunShortcutsContribution implements FrontendApplicationContribution
 
     protected lenses(uri: string): monaco.languages.CodeLens[] {
         return testsInFile(this.roots(), uri).filter(test => test.range).flatMap(test => {
-            // Theia 1.74.1 hands out test ranges with lines counted from 1, as Monaco does (the editor cursor counts from 0)
+            // Test ranges already count lines from 1, as Monaco does
             const line = test.range!.start.line;
             const range = new monaco.Range(line, 1, line, 1);
             return [

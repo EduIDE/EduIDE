@@ -3,8 +3,8 @@
 # below and shipped as an unpacked folder in plugins/, not through theiaPlugins, so the language images
 # inherit it from this image's /home/theia.
 ARG EDUIDE_SESSION_REPO=https://github.com/EduIDE/EduIDE-control-plane
-# EduIDE-control-plane v3.1.0 (eduide-session 0.3.0). Bump together with the control plane release.
-ARG EDUIDE_SESSION_COMMIT=24a70b68a9abc78a8ebdd7a238b6f64602a9ca36
+# EduIDE-control-plane v3.2.0 (eduide-session 0.3.0). Bump together with the control plane release.
+ARG EDUIDE_SESSION_COMMIT=93e0ee675d50b204b3b61a9aab8e80cb75f236b8
 
 FROM node:22-trixie AS eduide-session
 ARG EDUIDE_SESSION_REPO

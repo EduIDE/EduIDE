@@ -27,6 +27,8 @@ import { TabBarToolbarContribution } from '@theia/core/lib/browser/shell/tab-bar
 import { MiniBrowserFrontendSecurityWarnings } from '@theia/mini-browser/lib/browser/mini-browser-frontend-security-warnings';
 import { KeybindingContribution } from '@theia/core/lib/browser/keybinding';
 import { NativeShortcutsContribution } from './native-shortcuts-contribution';
+import { RunShortcutsContribution } from './run-shortcuts-contribution';
+import { ConnectionLostContribution } from './connection-lost-contribution';
 import { WebviewFrontendSecurityWarnings } from '@theia/plugin-ext/lib/main/browser/webview/webview-frontend-security-warnings';
 
 // The images set THEIA_WEBVIEW_EXTERNAL_ENDPOINT and THEIA_MINI_BROWSER_HOST_PATTERN to the fixed
@@ -83,6 +85,16 @@ export default new ContainerModule((bind, _unbind, isBound, rebind) => {
     [FrontendApplicationContribution, CommandContribution, MenuContribution, KeybindingContribution].forEach(serviceIdentifier =>
         bind(serviceIdentifier).toService(NativeShortcutsContribution)
     );
+
+    // Tests and programs from the editor: "Run Test | Debug Test" lenses and shortcuts without function keys
+    bind(RunShortcutsContribution).toSelf().inSingletonScope();
+    [FrontendApplicationContribution, CommandContribution, MenuContribution, KeybindingContribution].forEach(serviceIdentifier =>
+        bind(serviceIdentifier).toService(RunShortcutsContribution)
+    );
+
+    // Says so when the connection to the session is gone, and keeps the login alive
+    bind(ConnectionLostContribution).toSelf().inSingletonScope();
+    bind(FrontendApplicationContribution).toService(ConnectionLostContribution);
 
     // Task run toolbar button
     bind(TaskToolbarContribution).toSelf().inSingletonScope();

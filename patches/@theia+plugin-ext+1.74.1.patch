@@ -1,0 +1,16 @@
+diff --git a/node_modules/@theia/plugin-ext/lib/main/browser/debug/debug-main.js b/node_modules/@theia/plugin-ext/lib/main/browser/debug/debug-main.js
+index 2dcddb5..2234e70 100644
+--- a/node_modules/@theia/plugin-ext/lib/main/browser/debug/debug-main.js
++++ b/node_modules/@theia/plugin-ext/lib/main/browser/debug/debug-main.js
+@@ -206,7 +206,10 @@ class DebugMainImpl {
+         // translate given extra data
+         const workspaceFolderUri = folder && vscode_uri_1.URI.revive(folder.uri).toString();
+         if (debug_session_options_1.DebugSessionOptions.isConfiguration(sessionOptions)) {
+-            sessionOptions = { ...sessionOptions, configuration: { ...sessionOptions.configuration, ...options }, workspaceFolderUri };
++            // EduIDE patch: an option the extension did not set must not erase the value of the configuration.
++            // The plugin side always sends every option key, so "Run" (noDebug: true in the configuration) used to start the debugger.
++            const setOptions = Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined && value !== null));
++            sessionOptions = { ...sessionOptions, configuration: { ...sessionOptions.configuration, ...setOptions }, workspaceFolderUri };
+         }
+         else {
+             sessionOptions = { ...sessionOptions, ...options, workspaceFolderUri };

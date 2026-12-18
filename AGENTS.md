@@ -100,6 +100,11 @@ extension neutralizes this: `DisabledAIActivationService` rebinds
 Do not remove those bindings, and re-check them on every Theia upgrade.
 Details in `docs/theia-1.74.1-upgrade.md`.
 
+**Four Theia bugs are patched in `node_modules`, and a Theia upgrade must revisit them.**
+`patches/*.patch` (`patch-package`, run by the root `postinstall`) fix "Run" starting the
+debugger, Stop not ending a run without the debugger, a finished run staying "running", and the IDE going dead after a reconnect. The install stops when a patch no longer
+fits; then follow `docs/theia-patches.md`, do not delete the patch to get the build green.
+
 **Every base image has an expiry date, and apt does not fail honestly when it
 passes.** Debian 11 went EOL on 2026-08-31 and took the v1.2.1 release build
 with it: `apt-get update` kept succeeding against a frozen `bullseye-security`

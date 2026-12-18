@@ -1,0 +1,24 @@
+diff --git a/node_modules/@theia/debug/lib/browser/debug-session.js b/node_modules/@theia/debug/lib/browser/debug-session.js
+index fd3bd47..efc457b 100644
+--- a/node_modules/@theia/debug/lib/browser/debug-session.js
++++ b/node_modules/@theia/debug/lib/browser/debug-session.js
+@@ -389,7 +389,8 @@ let DebugSession = DebugSession_1 = class DebugSession {
+                 }
+             }
+             else {
+-                const terminateDebuggee = this.initialized && this.capabilities.supportTerminateDebuggee;
++                // EduIDE patch: a run without the debugger never reports "initialized", so Stop used to leave the program running.
++                const terminateDebuggee = (this.initialized || !!this.configuration.noDebug) && this.capabilities.supportTerminateDebuggee;
+                 try {
+                     await this.sendRequest('disconnect', { restart: isRestart, terminateDebuggee }, this.stopTimeout);
+                 }
+@@ -448,7 +449,8 @@ let DebugSession = DebugSession_1 = class DebugSession {
+         const terminal = await this.doCreateTerminal({ title, cwd, env, useServerTitle: false });
+         const { processId } = terminal;
+         await terminal.executeCommand({ cwd, args, env });
+-        return { processId: await processId };
++        // EduIDE patch: this is the pid of the shell, not of the program. Reported as processId, the adapter waits for the shell to exit and the run never ends.
++        return { shellProcessId: await processId };
+     }
+     async doCreateTerminal(options) {
+         let terminal = undefined;

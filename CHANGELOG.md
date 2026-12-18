@@ -4,6 +4,16 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 ## [Unreleased]
 
+### For users
+
+#### Students
+
+- **"Run" no longer starts the debugger.** "Run Test" in the Testing view and "Run" above `main` used to stop at breakpoints and switch to the Debug view, as if you had chosen "Debug". Run now runs, Debug debugs, Stop ends a run that was started without the debugger, and a finished run no longer stays listed as running. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
+- **Start a test from the editor.** Java test files show "Run Test | Debug Test" above every test class and test method. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
+- **Shortcuts without function keys.** Ctrl+Alt+R runs the test at the cursor, or the program when the file has no tests. Ctrl+Alt+Shift+R does the same with the debugger. Ctrl+Alt+K runs the tests of the current file, Ctrl+Alt+G all tests (add Shift to debug), Ctrl+Alt+Y repeats the last run and Ctrl+Alt+X stops what is running. On a Mac it is the Control key, not Command. All of them are in the Run menu. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
+- **The IDE says so when it loses the connection.** After ten seconds without a connection a dialog explains what happened (network, expired login or ended session) and offers a reload. Before, the editor still accepted typing while saving, the terminal and code assistance silently stopped. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
+- **No more dead IDE after a short network drop.** The IDE could reconnect and still stop reacting until the page was reloaded. An open IDE also keeps its login alive now. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
+
 ### Fixes
 
 - **The browser tab shows the EduIDE logo.** The IDE tab used the old Theia icon as its favicon and now shows the EduIDE logo, in the same proportions as on the landing page
@@ -12,6 +22,10 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 - Go 1.27.5 in the Go image, Gradle 9.9.4 in the Gradle templates of the Java 17 and Java 25 images, and unzipper 0.12.5 (GHSA-2756-j7rr-9464, high), used by `@theia/ffmpeg` at build time
 - semver 5.7.3, 6.3.2 and 7.8.6 (GHSA-rfgr-cjwv-66j6, ReDoS in range parsing, medium). The IDE server loads semver at runtime through the plugin deployer of `@theia/plugin-ext`; lerna and nx pin it exactly, so two resolutions raise their copies
+
+### Development
+
+- Theia patches live in `patches/` and are applied on install; the build stops when one no longer fits. See `docs/theia-patches.md`. ([#281](https://github.com/EduIDE/EduIDE/pull/281))
 
 ## [3.2.0] - 2026-12-07
 

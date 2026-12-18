@@ -1,0 +1,27 @@
+diff --git a/node_modules/@theia/core/lib/node/messaging/websocket-frontend-connection-service.js b/node_modules/@theia/core/lib/node/messaging/websocket-frontend-connection-service.js
+index 742c8d2..2bb472d 100644
+--- a/node_modules/@theia/core/lib/node/messaging/websocket-frontend-connection-service.js
++++ b/node_modules/@theia/core/lib/node/messaging/websocket-frontend-connection-service.js
+@@ -90,6 +90,12 @@ let WebsocketFrontendConnectionService = class WebsocketFrontendConnectionServic
+     }
+     handleSocketDisconnect(socket, channel, frontEndId) {
+         socket.on('disconnect', evt => {
++            // EduIDE patch, backport of eclipse-theia/theia#18338 (Theia 1.78): after a reconnect the old socket
++            // still reports its disconnect, which used to detach and close the connection of the new socket.
++            if (this.connectionsByFrontend.get(frontEndId) !== channel || !channel.isConnectedTo(socket)) {
++                console.info(`superseded socket closed for ${frontEndId}`);
++                return;
++            }
+             console.info('socket closed');
+             channel.disconnect();
+             const timeout = this.frontendConnectionTimeout();
+@@ -165,6 +171,9 @@ let ReconnectableSocketChannel = class ReconnectableSocketChannel extends channe
+         this.disposables.dispose();
+         this.socket = undefined;
+     }
++    isConnectedTo(socket) {
++        return this.socket === socket;
++    }
+     drainBuffer() {
+         this.socketBuffer.drain();
+     }

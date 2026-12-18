@@ -9,8 +9,12 @@
 
 /** How long the IDE may stay offline before we ask the user to reload. Short drops heal by themselves. */
 export const OFFLINE_GRACE_MS = 10_000;
-/** How often an open IDE asks its own host for a page, so the gateway keeps renewing the login. */
-export const KEEP_ALIVE_MS = 5 * 60_000;
+/**
+ * How often an open IDE asks its own host for a page, so the gateway keeps renewing the login.
+ * Must stay well below the lifetime of the ID token (5 minutes): the gateway loses the login when
+ * two requests in a row are each more than one token lifetime apart.
+ */
+export const KEEP_ALIVE_MS = 2 * 60_000;
 
 export type SessionHostState =
     /** The host answers: only the connection of this tab is gone. */

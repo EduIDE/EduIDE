@@ -10,6 +10,15 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 
 - **Announcements in the IDE.** When an admin announces a maintenance, a running IDE shows it as a notification with the time in your time zone of the IDE and a button for the linked page; each announcement appears once, also after a reload. Needs EduIDE-control-plane 3.3.0 ([EduIDE-control-plane#57](https://github.com/EduIDE/EduIDE-control-plane/pull/57))
 
+### Fixes
+
+- **The browser tab shows the EduIDE logo.** The IDE tab used the old Theia icon as its favicon and now shows the EduIDE logo, in the same proportions as on the landing page
+
+### Security
+
+- Go 1.27.5 in the Go image, Gradle 9.9.4 in the Gradle templates of the Java 17 and Java 25 images, and unzipper 0.12.5 (GHSA-2756-j7rr-9464, high), used by `@theia/ffmpeg` at build time
+- semver 5.7.3, 6.3.2 and 7.8.6 (GHSA-rfgr-cjwv-66j6, ReDoS in range parsing, medium). The IDE server loads semver at runtime through the plugin deployer of `@theia/plugin-ext`; lerna and nx pin it exactly, so two resolutions raise their copies
+
 ### Other
 
 - `eduide-session` 0.4.0, built from EduIDE-control-plane#57 (to be pinned to the 3.3.0 release commit before release)

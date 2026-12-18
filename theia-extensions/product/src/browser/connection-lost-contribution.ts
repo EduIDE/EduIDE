@@ -35,6 +35,10 @@ export class ConnectionLostContribution implements FrontendApplicationContributi
 
     onStart(): void {
         this.connectionStatus.onStatusChange(status => status === ConnectionStatus.OFFLINE ? this.wentOffline() : this.cameBack());
+        // The status is not replayed: an outage that began while the IDE was loading would go unnoticed
+        if (this.connectionStatus.currentStatus === ConnectionStatus.OFFLINE) {
+            this.wentOffline();
+        }
         window.setInterval(() => this.keepAlive(), KEEP_ALIVE_MS);
     }
 

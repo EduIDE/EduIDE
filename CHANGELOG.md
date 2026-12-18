@@ -11,6 +11,7 @@ Release notes of the EduIDE images. `release.yml` copies the section of a versio
 ### Security
 
 - Go 1.27.5 in the Go image, Gradle 9.9.4 in the Gradle templates of the Java 17 and Java 25 images, and unzipper 0.12.5 (GHSA-2756-j7rr-9464, high), used by `@theia/ffmpeg` at build time
+- semver 5.7.3, 6.3.2 and 7.8.6 (GHSA-rfgr-cjwv-66j6, ReDoS in range parsing, medium). The IDE server loads semver at runtime through the plugin deployer of `@theia/plugin-ext`; lerna and nx pin it exactly, so two resolutions raise their copies
 
 ## [3.2.0] - 2026-12-07
 

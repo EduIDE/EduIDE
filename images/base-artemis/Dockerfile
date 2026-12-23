@@ -7,10 +7,10 @@
 # reaches them there.
 ARG BASE_IDE_TAG=latest
 ARG BASE_IMAGE=ghcr.io/eduide/eduide/base:${BASE_IDE_TAG}
-ARG ARTEMIS_EXTENSION_URL=https://open-vsx.org/api/aet-tum/iris-thaumantias/1.3.0/file/aet-tum.iris-thaumantias-1.3.0.vsix
+ARG ARTEMIS_EXTENSION_URL=https://open-vsx.org/api/aet-tum/iris-thaumantias/1.4.0/file/aet-tum.iris-thaumantias-1.4.0.vsix
 # sha256 of the vsix above, checked in the build. Bumped together with the URL
 # by artemis_extension_auto_update.yml.
-ARG ARTEMIS_EXTENSION_SHA256=e7e9a63eb86e47ebdb13539e3682fc3f642912aa43f5d30a261eba5d72a3aa06
+ARG ARTEMIS_EXTENSION_SHA256=f459c45298ebabe4abb64f233ad3a6d70145e782d13e4e863a10ef58870c92dd
 
 FROM alpine:3.22 AS artemis-extension
 ARG ARTEMIS_EXTENSION_URL

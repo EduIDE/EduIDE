@@ -135,7 +135,7 @@ USER theia
 # Replace bundled rust-analyzer server with rustup version to ensure
 # proc-macro API version compatibility with the Rust toolchain
 # renovate: datasource=github-tags depName=rust-lang/rust versioning=semver
-ARG RUST_VERSION=1.100.0
+ARG RUST_VERSION=1.101.0
 # rustup-init is downloaded from a pinned rustup release and checked against
 # these sha256 sums. Renovate bumps only RUSTUP_VERSION: update the sums with it,
 # the build fails on a mismatch.
